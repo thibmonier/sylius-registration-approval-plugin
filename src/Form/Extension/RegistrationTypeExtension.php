@@ -12,6 +12,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Validator\ConstraintViolationInterface;
 use Tmonier\SyliusRegistrationApprovalPlugin\Approval\ChannelApprovalChecker;
@@ -55,7 +56,7 @@ final class RegistrationTypeExtension extends AbstractTypeExtension
         $email = $form->get('email');
         $kept = [];
         $duplicate = false;
-        foreach ($email->getErrors() as $error) {
+        foreach ($this->errorsOf($email) as $error) {
             if (!$error instanceof FormError) {
                 continue;
             }
@@ -76,6 +77,18 @@ final class RegistrationTypeExtension extends AbstractTypeExtension
             $email->addError($error);
         }
         $request->attributes->set(self::DUPLICATE_EMAIL_ATTRIBUTE, true);
+    }
+
+    /**
+     * The items are typed mixed on purpose: the item type of FormErrorIterator depends on the
+     * symfony/form version, so the FormError guard of the caller is provably useless on some
+     * versions of the CI matrix and needed on others.
+     *
+     * @return iterable<mixed>
+     */
+    private function errorsOf(FormInterface $form): iterable
+    {
+        return $form->getErrors();
     }
 
     private function isUniqueViolation(FormError $error): bool
