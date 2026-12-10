@@ -20,6 +20,9 @@ final class AdminDecisionTest extends WebTestCase
     /** @var array<\Symfony\Component\Mime\RawMessage> */
     private array $sent = [];
 
+    /** @var array<\Symfony\Component\Mime\RawMessage> */
+    private array $seen = [];
+
     protected function setUp(): void
     {
         $this->startScenario();
@@ -221,7 +224,10 @@ final class AdminDecisionTest extends WebTestCase
     {
         $token ??= $this->tokenOf($email, $decision);
         $this->client->request('POST', sprintf('/admin/registration-approvals/%d/%s', $this->idOf($email), $decision), ['_csrf_token' => $token, 'reason' => $reason]);
-        $this->sent = $this->getMailerMessages();
+        $all = $this->getMailerMessages();
+        // Symfony 8.2 keeps the e-mails of the previous requests of a test: keep only the new ones.
+        $this->sent = array_values(array_filter($all, fn (\Symfony\Component\Mime\RawMessage $message): bool => !in_array($message, $this->seen, true)));
+        $this->seen = $all;
 
         return $this->client->followRedirect();
     }
