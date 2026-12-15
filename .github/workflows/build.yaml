@@ -101,6 +101,10 @@ jobs:
                 run: vendor/bin/ecs check
 
             -
+                name: Check Rector
+                run: vendor/bin/rector process --dry-run --no-progress-bar
+
+            -
                 name: Validate Doctrine mapping and the plugin column
                 # The core schema has known cosmetic differences on some platforms: only the mapping
                 # and the plugin's own column are checked.

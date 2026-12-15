@@ -15,7 +15,7 @@ final class RegistrationTest extends WebTestCase
 {
     use FunctionalTestTrait;
 
-    private const PASSWORD = 'Str0ng-Passw0rd!x';
+    private const string PASSWORD = 'Str0ng-Passw0rd!x';
 
     protected function setUp(): void
     {

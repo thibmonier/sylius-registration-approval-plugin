@@ -26,7 +26,7 @@ use Tmonier\SyliusRegistrationApprovalPlugin\Approval\ChannelApprovalChecker;
 final class RegistrationTypeExtension extends AbstractTypeExtension
 {
     /** Request attribute set when the submitted e-mail belongs to an account. */
-    public const DUPLICATE_EMAIL_ATTRIBUTE = 'tmonier_registration_approval_duplicate_email';
+    public const string DUPLICATE_EMAIL_ATTRIBUTE = 'tmonier_registration_approval_duplicate_email';
 
     public function __construct(
         private readonly ChannelApprovalChecker $channelChecker,

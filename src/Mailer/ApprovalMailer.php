@@ -19,9 +19,9 @@ use Tmonier\SyliusRegistrationApprovalPlugin\Approval\Event\ApprovalDecidedEvent
  */
 final readonly class ApprovalMailer
 {
-    public const APPROVED = 'tmonier_registration_approved';
+    public const string APPROVED = 'tmonier_registration_approved';
 
-    public const REJECTED = 'tmonier_registration_rejected';
+    public const string REJECTED = 'tmonier_registration_rejected';
 
     /**
      * @param ChannelRepositoryInterface<ChannelInterface> $channelRepository
