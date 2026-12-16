@@ -26,7 +26,7 @@ use Tmonier\SyliusRegistrationApprovalPlugin\Form\Extension\RegistrationTypeExte
  */
 final readonly class RegistrationListener
 {
-    private const THANK_YOU_ROUTE = 'sylius_shop_register_thank_you';
+    private const string THANK_YOU_ROUTE = 'sylius_shop_register_thank_you';
 
     public function __construct(
         private RegistrationMarker $marker,

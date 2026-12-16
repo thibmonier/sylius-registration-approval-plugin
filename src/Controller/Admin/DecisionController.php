@@ -22,9 +22,9 @@ use Tmonier\SyliusRegistrationApprovalPlugin\Entity\Customer\ApprovalAwareInterf
 /** Approves or rejects a pending registration: POST only, CSRF token, administration access. */
 final readonly class DecisionController
 {
-    public const CSRF_PREFIX = 'tmonier_registration_decision_';
+    public const string CSRF_PREFIX = 'tmonier_registration_decision_';
 
-    public const ROLE = 'ROLE_ADMINISTRATION_ACCESS';
+    public const string ROLE = 'ROLE_ADMINISTRATION_ACCESS';
 
     /** @param RepositoryInterface<CustomerInterface> $customerRepository */
     public function __construct(
