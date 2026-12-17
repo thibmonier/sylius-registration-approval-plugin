@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 - 2026-12-17
+
+### Changed
+
+- Internal modernisation with Rector (typed class constants, form errors typed `mixed`), no behaviour change.
+  The plugin already required PHP `^8.3`.
+
 ## 0.1.2 - 2026-10-16
 
 ### Changed
